@@ -11,7 +11,8 @@ export const standIn: Model = async (_system, prompt) => ({
 });
 
 export function claude(apiKey: string): Model {
-  const client = new Anthropic({ apiKey });
+  // No silent retries: each call must fit in the amount that was reserved for it.
+  const client = new Anthropic({ apiKey, maxRetries: 0 });
   return async (system, prompt) => {
     const res = await client.beta.messages.create({
       model: "claude-opus-5-6",

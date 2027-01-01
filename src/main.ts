@@ -8,7 +8,7 @@ if (!DATABASE_URL) throw new Error("set DATABASE_URL");
 const db = new pg.Pool({ connectionString: DATABASE_URL, max: 10 });
 db.on("error", (e) => console.error("database connection lost:", e.message));
 const model = MODEL_KEY ? claude(MODEL_KEY) : standIn;
-const server = createApp(db, model, { modelKey: MODEL_KEY, dailyTokens: Number(DAILY_TOKENS) });
+const server = createApp(db, model, { dailyTokens: Number(DAILY_TOKENS) });
 server.listen(Number(PORT), () => console.log(`listening on ${PORT}`));
 
 process.on("SIGTERM", () => server.close(() => db.end()));
